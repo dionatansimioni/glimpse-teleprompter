@@ -17,6 +17,8 @@ export default {
   'login.intro': 'Sign in with the administrator password.',
   'login.password': 'Password',
   'login.submit': 'Sign in',
+  'login.forgot': 'Forgot your password?',
+  'login.forgotUrl': 'https://github.com/dionatansimioni/glimpse-teleprompter/blob/main/README.md#forgot-your-password',
   'setup.pageTitle': 'Initial setup · Glimpse',
   'setup.heading': 'Welcome to Glimpse',
   'setup.intro': 'This is the first access. Create the administrator password, which you will use to sign in on your computer, phone and tablet.',

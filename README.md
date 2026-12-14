@@ -59,14 +59,36 @@ All of them are optional.
 
 - **Create:** on the first access, on the initial setup screen.
 - **Change:** top-right menu → **Change password** (asks for the current password, the new one and a confirmation). Other connected devices will need to sign in again.
-- **Forgot it:** remove it and restart; the initial setup screen shows up again on the next access. Scripts are not affected.
-
-  ```bash
-  docker compose exec glimpse node src/reset-password.js
-  docker compose restart glimpse
-  ```
+- **Forgot it:** see [Forgot your password?](#forgot-your-password).
 
 The password is stored only as a hash (scrypt) in `/data/auth.json`. Sessions last 30 days.
+
+### Forgot your password?
+
+You can't recover the old password, but you can remove it and create a new one. Your scripts and settings are not affected. You need access to the server where Glimpse runs.
+
+**Docker Compose** (in the folder that has `docker-compose.yml`):
+
+```bash
+docker compose exec glimpse node src/reset-password.js
+docker compose restart glimpse
+```
+
+**ZimaOS / CasaOS:** delete the password file, over SSH or in the terminal, then restart the app from the dashboard.
+
+```bash
+sudo rm /DATA/AppData/glimpse/auth.json
+```
+
+**Node, without Docker** (in the project folder), then restart the server:
+
+```bash
+npm run reset-password
+```
+
+If you set `DATA_DIR`, pass the same value to this command. If the project path contains spaces or accented characters, delete `auth.json` from the data folder by hand instead.
+
+After the restart, open Glimpse right away and create the new password: until you do, anyone who can reach the address can set it.
 
 ## Installing on ZimaOS / CasaOS
 
@@ -85,7 +107,7 @@ Glimpse ships a ready-made compose file for [ZimaOS](https://www.zimaspace.com/z
 
 - **Port 3000 already in use:** change `published: "3000"` (and `port_map`) to another port, such as `"3080"`.
 - **The app keeps restarting:** check its logs. If they say *sem permissão para gravar em /data* (no permission to write to /data), step 1 is missing: run the `chown` and restart the app.
-- **Forgot the password:** delete `/DATA/AppData/glimpse/auth.json` and restart the app. Scripts are kept.
+- **Forgot the password:** see [Forgot your password?](#forgot-your-password).
 - **Backup:** copy the `/DATA/AppData/glimpse` folder.
 
 ## How to use

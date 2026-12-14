@@ -59,14 +59,36 @@ Todas são opcionais.
 
 - **Criar:** no primeiro acesso, pela tela de configuração inicial.
 - **Alterar:** menu do canto superior direito → **Alterar senha** (pede a senha atual, a nova e a confirmação). Os outros dispositivos conectados precisam entrar de novo.
-- **Esqueci a senha:** remova-a e reinicie; no próximo acesso a tela de configuração inicial aparece de novo. Os roteiros não são afetados.
-
-  ```bash
-  docker compose exec glimpse node src/reset-password.js
-  docker compose restart glimpse
-  ```
+- **Esqueci a senha:** veja [Esqueceu a senha?](#esqueceu-a-senha).
 
 A senha é guardada apenas como hash (scrypt) em `/data/auth.json`. As sessões duram 30 dias.
+
+### Esqueceu a senha?
+
+Não dá para recuperar a senha antiga, mas dá para removê-la e criar outra. Os roteiros e as configurações não são afetados. É preciso ter acesso ao servidor onde o Glimpse roda.
+
+**Docker Compose** (na pasta onde está o `docker-compose.yml`):
+
+```bash
+docker compose exec glimpse node src/reset-password.js
+docker compose restart glimpse
+```
+
+**ZimaOS / CasaOS:** apague o arquivo da senha, por SSH ou pelo terminal, e depois reinicie o app pelo painel.
+
+```bash
+sudo rm /DATA/AppData/glimpse/auth.json
+```
+
+**Node, sem Docker** (na pasta do projeto), e depois reinicie o servidor:
+
+```bash
+npm run reset-password
+```
+
+Se você define `DATA_DIR`, informe o mesmo valor nesse comando. Se o caminho do projeto tiver espaços ou acentos, apague o `auth.json` da pasta de dados manualmente.
+
+Depois de reiniciar, abra o Glimpse e crie a senha nova logo em seguida: até lá, qualquer pessoa que alcançar o endereço pode defini-la.
 
 ## Instalando no ZimaOS / CasaOS
 
@@ -85,7 +107,7 @@ O Glimpse tem um compose pronto para o [ZimaOS](https://www.zimaspace.com/zimaos
 
 - **Porta 3000 ocupada:** troque `published: "3000"` (e `port_map`) por outra porta, como `"3080"`.
 - **O app fica reiniciando:** veja os logs. Se aparecer *sem permissão para gravar em /data*, faltou o passo 1: rode o `chown` e reinicie o app.
-- **Esqueceu a senha:** apague `/DATA/AppData/glimpse/auth.json` e reinicie o app. Os roteiros continuam lá.
+- **Esqueceu a senha:** veja [Esqueceu a senha?](#esqueceu-a-senha).
 - **Backup:** copie a pasta `/DATA/AppData/glimpse`.
 
 ## Fluxo de uso

@@ -17,6 +17,8 @@ export default {
   'login.intro': 'Entre com a senha de administrador.',
   'login.password': 'Senha',
   'login.submit': 'Entrar',
+  'login.forgot': 'Esqueceu a senha?',
+  'login.forgotUrl': 'https://github.com/dionatansimioni/glimpse-teleprompter/blob/main/README.pt-BR.md#esqueceu-a-senha',
   'setup.pageTitle': 'Configuração inicial · Glimpse',
   'setup.heading': 'Bem-vindo ao Glimpse',
   'setup.intro': 'Este é o primeiro acesso. Crie a senha de administrador, que será usada para entrar no PC, no celular e no tablet.',

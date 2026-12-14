@@ -231,6 +231,8 @@ main.container {
 .login h1 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
 .login h1 img { width: 30px; height: 30px; }
 .login p { margin: 0; color: var(--muted); }
+.login .forgot { justify-self: center; color: var(--muted); font-size: .9rem; }
+.login .forgot:hover { color: var(--text); }
 /* Seletor de idioma (login e setup) */
 .lang-switch {
   display: grid;
